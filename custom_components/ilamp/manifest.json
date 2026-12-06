@@ -1,6 +1,9 @@
 {
   "domain": "ilamp",
   "name": "iLamp",
+  "categories": [
+    "lighting.bulbs_lamps"
+  ],
   "codeowners": [
     "@bm1-phillip"
   ],
