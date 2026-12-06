@@ -1,0 +1,8 @@
+{
+  "entity": {
+    "light": {
+      "main_light": { "default": "mdi:ceiling-light" },
+      "color_light": { "default": "mdi:palette" }
+    }
+  }
+}

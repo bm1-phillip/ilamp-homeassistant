@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up iLamp",
+        "description": "The lamp must be switched on at the wall switch so Home Assistant can hear it.",
+        "data": {
+          "name": "Name",
+          "address": "Bluetooth address"
+        },
+        "data_description": {
+          "name": "Name of the device, e.g. \"Ceiling lamp\".",
+          "address": "Address of the lamp, e.g. AA:BB:CC:DD:EE:FF."
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "This is not a Bluetooth address (format AA:BB:CC:DD:EE:FF).",
+      "not_found": "Home Assistant does not hear this lamp right now. Switch it on at the wall switch and try again."
+    },
+    "abort": {
+      "already_configured": "This lamp is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "block_turn_on_when_away": "Only turn on when someone is home"
+        },
+        "data_description": {
+          "block_turn_on_when_away": "Refuses to turn a light on while no person in Home Assistant is at home. Turning off always works."
+        }
+      }
+    }
+  },
+  "entity": {
+    "light": {
+      "main_light": {
+        "name": "Main light"
+      },
+      "color_light": {
+        "name": "Color light",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "normal": "Normal",
+              "pulse": "Pulse",
+              "music": "Music",
+              "rainbow": "Rainbow",
+              "candle": "Candle",
+              "sleep": "Sleep"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "{name} is not connected."
+    },
+    "unreachable": {
+      "message": "{name} is unreachable (wall switch off or no radio contact)."
+    },
+    "no_state": {
+      "message": "{name} did not report its state."
+    },
+    "nobody_home": {
+      "message": "Nobody is home: turning on is blocked."
+    },
+    "connection_lost": {
+      "message": "{name}: connection lost ({error})."
+    },
+    "turn_on_not_confirmed": {
+      "message": "{name}: turning on was not confirmed."
+    },
+    "turn_off_not_confirmed": {
+      "message": "{name}: turning off was not confirmed."
+    }
+  }
+}

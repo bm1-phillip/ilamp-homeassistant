@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "iLamp einrichten",
+        "description": "Die Lampe muss am Wandschalter eingeschaltet sein, damit Home Assistant sie hört.",
+        "data": {
+          "name": "Name",
+          "address": "Bluetooth-Adresse"
+        },
+        "data_description": {
+          "name": "Name des Geräts, z. B. „Deckenlampe“.",
+          "address": "Adresse der Lampe, z. B. AA:BB:CC:DD:EE:FF."
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Das ist keine Bluetooth-Adresse (Format AA:BB:CC:DD:EE:FF).",
+      "not_found": "Home Assistant hört diese Lampe gerade nicht. Am Wandschalter einschalten und erneut versuchen."
+    },
+    "abort": {
+      "already_configured": "Diese Lampe ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "block_turn_on_when_away": "Nur einschalten, wenn jemand zu Hause ist"
+        },
+        "data_description": {
+          "block_turn_on_when_away": "Verweigert das Einschalten, solange keine Person in Home Assistant zu Hause ist. Ausschalten geht immer."
+        }
+      }
+    }
+  },
+  "entity": {
+    "light": {
+      "main_light": {
+        "name": "Hauptlicht"
+      },
+      "color_light": {
+        "name": "Farblicht",
+        "state_attributes": {
+          "effect": {
+            "state": {
+              "normal": "Normal",
+              "pulse": "Pulsieren",
+              "music": "Musik",
+              "rainbow": "Regenbogen",
+              "candle": "Kerze",
+              "sleep": "Schlaf"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "not_connected": {
+      "message": "{name} ist nicht verbunden."
+    },
+    "unreachable": {
+      "message": "{name} ist nicht erreichbar (Wandschalter aus oder kein Funkkontakt)."
+    },
+    "no_state": {
+      "message": "{name} hat keinen Zustand gemeldet."
+    },
+    "nobody_home": {
+      "message": "Niemand zu Hause: Einschalten ist gesperrt."
+    },
+    "connection_lost": {
+      "message": "{name}: Verbindung abgebrochen ({error})."
+    },
+    "turn_on_not_confirmed": {
+      "message": "{name}: Einschalten wurde nicht bestätigt."
+    },
+    "turn_off_not_confirmed": {
+      "message": "{name}: Ausschalten wurde nicht bestätigt."
+    }
+  }
+}
